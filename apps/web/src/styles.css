@@ -868,3 +868,13 @@ a:hover {
     flex-direction: column;
   }
 }
+
+/* Public inheritance summary */
+
+.summary-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  max-width: 48rem;
+}

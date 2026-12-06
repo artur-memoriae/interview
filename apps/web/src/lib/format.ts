@@ -12,6 +12,15 @@ const timestampFormatter = new Intl.DateTimeFormat('it-IT', {
   timeZone: 'Europe/Rome',
 })
 
+const currencyFormatter = new Intl.NumberFormat('it-IT', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+})
+
+/** Formats an amount in euros, without cents. */
+export const formatCurrency = (amount: number) => currencyFormatter.format(amount)
+
 /** Formats a calendar date such as "2026-11-20". */
 export const formatDate = (isoDate: string) =>
   calendarDateFormatter.format(new Date(`${isoDate}T00:00:00Z`))

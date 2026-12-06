@@ -59,3 +59,10 @@ export function saveDeceased(userId: number, deceasedDetails: DeceasedDetails): 
     ) as DeceasedRecord
   return toDeceased(deceasedRecord)
 }
+
+export function findDeceasedById(deceasedId: number): Deceased | null {
+  const deceasedRecord = db.prepare('SELECT * FROM deceased WHERE id = ?').get(deceasedId) as
+    | DeceasedRecord
+    | undefined
+  return deceasedRecord ? toDeceased(deceasedRecord) : null
+}

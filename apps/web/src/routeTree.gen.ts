@@ -16,8 +16,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardDeceasedRouteImport } from './routes/dashboard/deceased'
+import { Route as DashboardInheritanceRouteImport } from './routes/dashboard/inheritance'
 import { Route as DashboardTariRouteImport } from './routes/dashboard/tari'
 import { Route as DashboardUtilitiesRouteImport } from './routes/dashboard/utilities'
+import { Route as InheritanceSummaryPracticeIdRouteImport } from './routes/inheritance-summary.$practiceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +56,11 @@ const DashboardDeceasedRoute = DashboardDeceasedRouteImport.update({
   path: '/deceased',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const DashboardInheritanceRoute = DashboardInheritanceRouteImport.update({
+  id: '/inheritance',
+  path: '/inheritance',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 const DashboardTariRoute = DashboardTariRouteImport.update({
   id: '/tari',
   path: '/tari',
@@ -64,6 +71,12 @@ const DashboardUtilitiesRoute = DashboardUtilitiesRouteImport.update({
   path: '/utilities',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const InheritanceSummaryPracticeIdRoute =
+  InheritanceSummaryPracticeIdRouteImport.update({
+    id: '/inheritance-summary/$practiceId',
+    path: '/inheritance-summary/$practiceId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -72,8 +85,10 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/dashboard/deceased': typeof DashboardDeceasedRoute
+  '/dashboard/inheritance': typeof DashboardInheritanceRoute
   '/dashboard/tari': typeof DashboardTariRoute
   '/dashboard/utilities': typeof DashboardUtilitiesRoute
+  '/inheritance-summary/$practiceId': typeof InheritanceSummaryPracticeIdRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
@@ -82,8 +97,10 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/dashboard/deceased': typeof DashboardDeceasedRoute
+  '/dashboard/inheritance': typeof DashboardInheritanceRoute
   '/dashboard/tari': typeof DashboardTariRoute
   '/dashboard/utilities': typeof DashboardUtilitiesRoute
+  '/inheritance-summary/$practiceId': typeof InheritanceSummaryPracticeIdRoute
   '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -94,8 +111,10 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/dashboard/deceased': typeof DashboardDeceasedRoute
+  '/dashboard/inheritance': typeof DashboardInheritanceRoute
   '/dashboard/tari': typeof DashboardTariRoute
   '/dashboard/utilities': typeof DashboardUtilitiesRoute
+  '/inheritance-summary/$practiceId': typeof InheritanceSummaryPracticeIdRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -107,8 +126,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/dashboard/deceased'
+    | '/dashboard/inheritance'
     | '/dashboard/tari'
     | '/dashboard/utilities'
+    | '/inheritance-summary/$practiceId'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,8 +138,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/dashboard/deceased'
+    | '/dashboard/inheritance'
     | '/dashboard/tari'
     | '/dashboard/utilities'
+    | '/inheritance-summary/$practiceId'
     | '/dashboard'
   id:
     | '__root__'
@@ -128,8 +151,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/dashboard/deceased'
+    | '/dashboard/inheritance'
     | '/dashboard/tari'
     | '/dashboard/utilities'
+    | '/inheritance-summary/$practiceId'
     | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -139,6 +164,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  InheritanceSummaryPracticeIdRoute: typeof InheritanceSummaryPracticeIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDeceasedRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/inheritance': {
+      id: '/dashboard/inheritance'
+      path: '/inheritance'
+      fullPath: '/dashboard/inheritance'
+      preLoaderRoute: typeof DashboardInheritanceRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/tari': {
       id: '/dashboard/tari'
       path: '/tari'
@@ -206,11 +239,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardUtilitiesRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/inheritance-summary/$practiceId': {
+      id: '/inheritance-summary/$practiceId'
+      path: '/inheritance-summary/$practiceId'
+      fullPath: '/inheritance-summary/$practiceId'
+      preLoaderRoute: typeof InheritanceSummaryPracticeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface DashboardRouteRouteChildren {
   DashboardDeceasedRoute: typeof DashboardDeceasedRoute
+  DashboardInheritanceRoute: typeof DashboardInheritanceRoute
   DashboardTariRoute: typeof DashboardTariRoute
   DashboardUtilitiesRoute: typeof DashboardUtilitiesRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -218,6 +259,7 @@ interface DashboardRouteRouteChildren {
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardDeceasedRoute: DashboardDeceasedRoute,
+  DashboardInheritanceRoute: DashboardInheritanceRoute,
   DashboardTariRoute: DashboardTariRoute,
   DashboardUtilitiesRoute: DashboardUtilitiesRoute,
   DashboardIndexRoute: DashboardIndexRoute,
@@ -233,6 +275,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  InheritanceSummaryPracticeIdRoute: InheritanceSummaryPracticeIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
