@@ -1,0 +1,16 @@
+node_modules
+.DS_Store
+dist
+.output
+.turbo
+.tanstack
+.nitro
+*.local
+.env
+.env.*
+!.env.example
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal

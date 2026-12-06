@@ -1,0 +1,23 @@
+{
+  "name": "interview",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "promote": "pnpm --filter @interview/api promote",
+    "demote": "pnpm --filter @interview/api demote",
+    "seed": "pnpm --filter @interview/api seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14",
+    "typescript": "^6.0.3"
+  }
+}
