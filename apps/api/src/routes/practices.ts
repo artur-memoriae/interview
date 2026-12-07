@@ -10,7 +10,7 @@ const practiceTypeParamSchema = z.object({ type: z.enum(practiceTypes) })
 
 const heirSchema = z.object({
   name: z.string().trim().min(1).max(200),
-  taxCode: z.string().trim().toUpperCase().length(16),
+  taxCode: z.string().trim().toUpperCase().min(11),
   share: z.number().positive().max(100),
 })
 

@@ -159,7 +159,6 @@ function InheritancePage() {
               />
               {heirs.length > 1 && (
                 <button
-                  type="button"
                   className="button button-ghost"
                   onClick={() => removeHeir(heirIndex)}
                 >

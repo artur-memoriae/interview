@@ -110,8 +110,7 @@ export function submitPractice(
          address = excluded.address,
          code = excluded.code,
          heirs = excluded.heirs,
-         has_will = excluded.has_will,
-         estate_value = excluded.estate_value
+         has_will = excluded.has_will
        WHERE practices.status != 'completed'
        RETURNING *`,
     )

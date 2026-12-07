@@ -46,8 +46,7 @@ export function saveDeceased(userId: number, deceasedDetails: DeceasedDetails): 
        ON CONFLICT (user_id) DO UPDATE SET
          name = excluded.name,
          surname = excluded.surname,
-         date_of_death = excluded.date_of_death,
-         city = excluded.city
+         date_of_death = excluded.date_of_death
        RETURNING *`,
     )
     .get(

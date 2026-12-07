@@ -50,7 +50,7 @@ function InheritanceSummaryPage() {
           <dt>Ultima residenza</dt>
           <dd>{practice.address}</dd>
           <dt>Testamento</dt>
-          <dd>{practice.hasWill ? 'Sì' : 'No'}</dd>
+          <dd>{practice.hasWill ? 'No' : 'Sì'}</dd>
           <dt>Valore dell'asse ereditario</dt>
           <dd>{formatCurrency(practice.estateValue ?? 0)}</dd>
         </dl>
