@@ -37,4 +37,13 @@ export const practiceContentByType: Record<PracticeType, PracticeContent> = {
     codeLabel: 'Codice POD o PDR',
     codeHint: 'Lo trovi nella prima pagina della bolletta.',
   },
+  inheritance: {
+    title: 'Successione',
+    shortTitle: 'Successione',
+    description:
+      'Prepariamo la dichiarazione di successione e la ripartizione dei beni tra gli eredi.',
+    addressLabel: 'Ultima residenza del defunto',
+    codeLabel: 'Codice fiscale del defunto',
+    codeHint: 'Lo trovi sulla tessera sanitaria del defunto.',
+  },
 }

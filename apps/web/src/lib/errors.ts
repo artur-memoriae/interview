@@ -7,6 +7,7 @@ const errorMessagesByCode: Record<string, string> = {
   invalid_credentials: 'Email o password non corretti.',
   deceased_required: 'Prima di procedere con le pratiche inserisci i dati del defunto.',
   practice_completed: 'La pratica è già stata completata e non può più essere modificata.',
+  invalid_heirs: 'Il codice fiscale di uno degli eredi non risulta valido.',
   unauthorized: 'La sessione è scaduta. Accedi di nuovo.',
   forbidden: 'Non hai i permessi per questa operazione.',
   not_found: 'Elemento non trovato.',

@@ -38,6 +38,7 @@ export function Sidebar({ user }: { user: User }) {
         <Link to="/dashboard/deceased">Defunto</Link>
         <Link to="/dashboard/tari">TARI</Link>
         <Link to="/dashboard/utilities">Utenze</Link>
+        <Link to="/dashboard/inheritance">Successione</Link>
         {user.isAdmin && <Link to="/admin">Amministrazione</Link>}
       </nav>
 

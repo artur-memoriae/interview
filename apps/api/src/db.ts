@@ -48,6 +48,28 @@ const migrations: string[] = [
     UNIQUE (deceased_id, type)
   );
   `,
+  // Inheritance practices. SQLite cannot alter a CHECK constraint, so the
+  // practices table is rebuilt with the new type and the inheritance columns.
+  `
+  CREATE TABLE practices_next (
+    id INTEGER PRIMARY KEY,
+    type TEXT NOT NULL CHECK (type IN ('tari', 'utility', 'inheritance')),
+    address TEXT NOT NULL,
+    code TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('new', 'submitted', 'completed')),
+    deceased_id INTEGER NOT NULL REFERENCES deceased (id) ON DELETE CASCADE,
+    heirs TEXT NOT NULL,
+    has_will INTEGER CHECK (has_will IN (0, 1)),
+    estate_value INTEGER,
+    UNIQUE (deceased_id, type)
+  );
+
+  INSERT INTO practices_next (id, type, address, code, status, deceased_id, heirs)
+  SELECT id, type, address, code, status, deceased_id, '[]' FROM practices;
+
+  DROP TABLE practices;
+  ALTER TABLE practices_next RENAME TO practices;
+  `,
 ]
 
 /** Applies pending migrations; returns true if the database was brand new. */

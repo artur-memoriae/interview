@@ -70,6 +70,15 @@ function DashboardOverviewPage() {
           <p>{practiceContentByType.utility.description}</p>
           <span className="card-cta">Vai alla pratica →</span>
         </Link>
+
+        <Link to="/dashboard/inheritance" className="card card-link">
+          <div className="card-top">
+            <h2>{practiceContentByType.inheritance.shortTitle}</h2>
+            <StatusBadge status={getPracticeStatus('inheritance')} />
+          </div>
+          <p>{practiceContentByType.inheritance.description}</p>
+          <span className="card-cta">Vai alla pratica →</span>
+        </Link>
       </div>
     </>
   )

@@ -6,7 +6,7 @@ import { Logo } from '#/components/Logo'
 import { StatusBadge } from '#/components/StatusBadge'
 import { api } from '#/lib/api'
 import { messageFromError, unwrapResponse } from '#/lib/errors'
-import { formatDate, formatTimestamp } from '#/lib/format'
+import { formatCurrency, formatDate, formatTimestamp } from '#/lib/format'
 import { practiceContentByType } from '#/lib/practices'
 import { fetchCurrentUser } from '#/lib/queries'
 
@@ -95,7 +95,7 @@ type SelectedUserDetailProps = NonNullable<
 >
 
 function SelectedUserDetail({ user, deceased, practices }: SelectedUserDetailProps) {
-  const hasAnyPractice = practices.tari !== null || practices.utility !== null
+  const hasAnyPractice = Object.values(practices).some((practice) => practice !== null)
 
   return (
     <>
@@ -137,6 +137,7 @@ function SelectedUserDetail({ user, deceased, practices }: SelectedUserDetailPro
           <div className="admin-practices">
             {practices.tari && <AdminPracticeCard practice={practices.tari} />}
             {practices.utility && <AdminPracticeCard practice={practices.utility} />}
+            {practices.inheritance && <AdminPracticeCard practice={practices.inheritance} />}
           </div>
         ) : (
           <p className="muted">Nessuna pratica creata.</p>
@@ -178,6 +179,20 @@ function AdminPracticeCard({ practice }: { practice: Practice }) {
         <dd>{practice.address}</dd>
         <dt>{practiceContent.codeLabel}</dt>
         <dd>{practice.code}</dd>
+        {practice.type === 'inheritance' && (
+          <>
+            <dt>Testamento</dt>
+            <dd>{practice.hasWill ? 'Sì' : 'No'}</dd>
+            <dt>Valore dell'asse ereditario</dt>
+            <dd>{formatCurrency(practice.estateValue ?? 0)}</dd>
+            <dt>Eredi</dt>
+            <dd>
+              {practice.heirs
+                .map((heir) => `${heir.name} (${heir.taxCode}, ${heir.share}%)`)
+                .join(', ')}
+            </dd>
+          </>
+        )}
       </dl>
       {errorMessage && <Alert tone="error">{errorMessage}</Alert>}
       {practice.status === 'submitted' && (
